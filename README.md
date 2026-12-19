@@ -1,0 +1,126 @@
+# Awesome Rattle [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+> A curated list of resources, guides, and tools for Rattle, Anthropic's verified systems programming language.
+
+Rattle is a Rust-like, dependently typed language from Anthropic for writing programs that are verified end to end, down to the bytes of the x86 executable. Functions carry `requires` and `ensures` contracts written in AnTT, Anthropic's dependent type theory and proof assistant, and verified compiler backends must prove they preserve the program's meaning. The release also includes a formal model of x86 processors and Linux processes in Lean and AnTT. It was published on December 17, 2026 as an Apache 2.0 research preview.
+
+> [!WARNING]
+> Rattle is a research preview: it is not security audited, not maintained, and not accepting contributions, and both Rattle and AnTT have known holes. Do not use it for production or to verify untrusted code. The compiler is part of what you trust, so build it from the official repository rather than downloading prebuilt compilers or proof caches from third parties.
+
+This list is community-maintained and not affiliated with Anthropic.
+
+## Contents
+
+- [Official Resources](#official-resources)
+  - [Documentation](#documentation)
+  - [Official Demos](#official-demos)
+- [Articles and Analysis](#articles-and-analysis)
+- [Discussion](#discussion)
+- [Tools](#tools)
+  - [Editor Support](#editor-support)
+  - [Proof Auditing](#proof-auditing)
+  - [Getting Started](#getting-started)
+- [Projects](#projects)
+  - [Libraries and Applications](#libraries-and-applications)
+  - [Proofs in AnTT](#proofs-in-antt)
+  - [Ports and Backends](#ports-and-backends)
+
+## Official Resources
+
+- [Rattle](https://github.com/anthropics/rattle) - The official repository with the Rattle compiler, the AnTT proof assistant, and the x86 model.
+- [Agent skills](https://github.com/anthropics/rattle/tree/main/skills) - The official Rattle and AnTT skills for AI coding agents, in the Agent Skills format.
+- [Launch post by Sujay Jayakar](https://x.com/sujayakar314/status/2133978343532011879) - One of Rattle's creators on why it was released early.
+- [LLMs are making formal software verification feasible at a much larger scale](https://www.anthropic.com/research/formal-verification) - Anthropic research from October 2026 on the motivation behind work like Rattle.
+
+### Documentation
+
+- [Building Rattle](https://github.com/anthropics/rattle/blob/main/rattle/README.md) - Building the compiler from source, bootstrapping it from AnTT, and what is trusted versus verified.
+- [A guide to Rattle](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md) - The language guide, from first programs to contracts and proofs.
+- [Rattle reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md) - The language reference.
+- [A proof by hand](https://github.com/anthropics/rattle/blob/main/rattle/docs/BY_HAND.md) - A worked proof written without automation.
+- [Contracts in macros](https://github.com/anthropics/rattle/blob/main/rattle/docs/MACROS.md) - How contracts work inside macros.
+- [Threat model](https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md) - The trusted base, the assumptions about the machine, and the known holes.
+- [Related work](https://github.com/anthropics/rattle/blob/main/rattle/RELATED_WORK.md) - The research Rattle builds on.
+- [AnTT](https://github.com/anthropics/rattle/blob/main/antt/README.md) - The proof assistant, its build, and its trusted base.
+- [AnTT primer](https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md) - An introduction to writing AnTT contracts and proofs, written for an agent that writes proofs.
+- [x86 model](https://github.com/anthropics/rattle/blob/main/x86-model/README.md) - The formal model of x86 processors and Linux processes, and how to build it.
+
+### Official Demos
+
+- [A verified compiler](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md) - Compiles a small expression language to x86, with a one-line theorem that the emitted bytes print what the interpreter returns.
+- [A verified zlib](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md) - Three decompressors that meet one specification, including inline AVX-512 assembly, with the benchmark method.
+- [A verified ray tracer](https://github.com/anthropics/rattle/blob/main/rattle/examples/ray_tracer/README.md) - Proved from physics over real numbers down to floating point, SIMD, and threads.
+- [Mathlib and the Generalized Riemann Hypothesis in AnTT](https://github.com/anthropics/rattle/blob/main/antt/mathlib/README.md) - Nearly all of Lean's Mathlib translated and checked, plus a translated proof of GRH that has not been peer reviewed.
+- [x86 model examples](https://github.com/anthropics/rattle/blob/main/x86-model/x86-examples/README.md) - Linux booting on the model, and user-space programs such as GCC, Python, and Doom running on it.
+- [A verified compiler in Lean](https://github.com/anthropics/rattle/blob/main/x86-model/x86-demo/README.md) - The Lean counterpart of the Rattle compiler demo, proved against the x86 model.
+
+## Articles and Analysis
+
+- [Three bugs in Anthropic's verified Rattle parser](https://modulovalue.com/blog/bugs-in-a-verified-parser/) - Valid-looking programs that the proved parser rejects because the grammar specification itself is wrong.
+- [Rattle vs. Rust](https://hackernoon.com/rattle-vs-rust-anthropics-new-programming-language-proves-code-correct-down-to-the-x86-bytes) - Compares Rattle with Rust, Verus, and F*, and explains why verifying the binary differs from verifying the source.
+- [Anthropic releases Rattle, a formally verified language](https://xenospectrum.com/en/anthropic-rattle-verified-zlib/) - A close reading of the verified zlib demo, its specification, and its benchmark setup, also in Japanese.
+- [Anthropic mathematician claims to prove the Riemann hypothesis](https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/) - Background on the proof that AnTT later translated.
+- [The Riemann hypothesis, AI, and a proof no human can read](https://theconversation.com/the-sacred-object-in-mathematics-the-riemann-hypothesis-ai-and-a-proof-no-human-can-read-297276) - Why a machine-checked formalization alone does not settle the proof for mathematicians.
+
+## Discussion
+
+- [Anthropic's Rattle language](https://news.ycombinator.com/item?id=50953345) - The main Hacker News thread.
+- [Questions answered by the creators](https://news.ycombinator.com/item?id=50954454) - The Hacker News subthread where the authors answer questions.
+- [Three bugs in a verified parser](https://news.ycombinator.com/item?id=50958822) - Hacker News discussion of the parser bugs.
+
+## Tools
+
+### Editor Support
+
+- [rattlekit](https://github.com/ohernandezdev/rattlekit) - A language server that shows open proof goals as diagnostics, with setups for VS Code, Neovim, Helix, Zed, Emacs, and JetBrains, plus a linter.
+- [rattle-editors](https://github.com/christopherkarani/rattle-editors) - A tree-sitter grammar, a VS Code extension using the AnTT language server, and Neovim and Helix support, with AnTT highlighted inside contracts.
+- [tree-sitter-rattle](https://github.com/dabeeruhlaq12-cell/tree-sitter-rattle) - A tree-sitter grammar with a VS Code extension and a browser playground.
+- [antt-vscode](https://github.com/zwade/antt-vscode) - A VS Code client for the AnTT language server with diagnostics, hover, go-to-definition, and formatting.
+
+### Proof Auditing
+
+- [rattle-assure](https://github.com/EuanSmith2/rattle-assure) - Reports what a project's proofs rest on, such as unproved functions, axioms, and FFI, and catches weakened contracts between commits.
+- [rattle-audit](https://github.com/dhruvildarji/rattle-audit) - Lists what a person still has to review in a proved program and flags contracts that say less than they seem to.
+- [codeql-rattle](https://github.com/flisk-sh/codeql-rattle) - Lexer-based checks of Rattle sources and build files that report to GitHub code scanning.
+- [rattle-contract-review](https://github.com/TheTradoor/rattle-contract-review) - Extracts contracts with Rattle's own parser and diffs them between commits.
+
+### Getting Started
+
+- [rattle-workshop](https://github.com/pete-builds/rattle-workshop) - A tested container recipe for bootstrapping the compiler, with notes on every trap.
+- [hiss](https://github.com/mikamika06/hiss) - A cargo-like build, run, prove, and test tool over Rattle's Bazel rules.
+- [rattle-skill](https://github.com/gizmax/rattle-skill) - A Rattle and AnTT skill for Claude Code, Claude.ai, and Codex, with reference guides and a project generator.
+- [rattle-by-example](https://github.com/mikamika06/rattle-by-example) - A guide site with a map of the release, Rattle for Rust programmers, and annotated examples.
+- [rattlings](https://github.com/fkodom/rattlings) - Small rustlings-style exercises for reading and writing Rattle, not yet checked by the compiler.
+
+## Projects
+
+### Libraries and Applications
+
+- [fang](https://github.com/grandimam/fang) - A Flask-style web framework built on a request parser proved safe.
+- [ratio](https://github.com/xuckless/ratio) - An io_uring async runtime with work-stealing workers and proved task lifecycles.
+- [abacus-and-slate](https://github.com/IndyWH/abacus-and-slate) - A calculator and a plain-text word processor whose engines are proved in AnTT.
+- [lanternwold](https://github.com/mikamika06/lanternwold) - A voxel sandbox for the terminal and the browser, written in Rattle's Rust dialect.
+- [rattledex](https://github.com/Decryptu/rattledex) - A terminal Pokémon sprite viewer in the Rust dialect, compared with the same program in Zig and Go.
+- [RattleSnake](https://github.com/SamG-Coder/RattleSnake) - A Windows rendering and game engine on an experimental, unverified Win64 backend.
+- [otp-rattle](https://github.com/jaher/otp-rattle) - An Erlang/OTP virtual machine in Rattle with AnTT models of its behaviours, built without proofs.
+
+### Proofs in AnTT
+
+- [percolator-rattle](https://github.com/aeyakovenko/percolator-rattle) - Ports part of a perpetuals protocol's Lean proofs to AnTT and grades each theorem against the original.
+- [svm-antt](https://github.com/aeyakovenko/svm-antt) - A model of the Solana runtime and a certificate checker in AnTT, ported from Lean.
+- [proofscope](https://github.com/dabeeruhlaq12-cell/proofscope) - Compares dependency graphs and axioms between Lean's Mathlib and its AnTT translation.
+
+### Ports and Backends
+
+- [rattle-wasm](https://github.com/mikamika06/rattle-wasm) - An unverified WebAssembly backend that matches the output of the upstream example programs.
+- [Rattle for arm64 macOS](https://github.com/punnerud/rattle) - A port to native Apple Silicon that runs small programs, with proofs skipped for now.
+- [rattle-alu](https://github.com/innovisora-ai/rattle-alu) - Compiles an 8-bit Rattle ALU to Verilog with Google XLS, with exhaustive tests.
+- [elf-in-browser](https://github.com/mikamika06/elf-in-browser) - Runs Rattle-built x86-64 executables in the browser through a WebAssembly emulator.
+
+## Related Lists
+
+- [awesome-rattle (mikamika06)](https://github.com/mikamika06/awesome-rattle) - Another community list, including the research papers Rattle builds on.
+
+## Contributing
+
+Contributions are welcome. Read the [contribution guidelines](contributing.md) first.
